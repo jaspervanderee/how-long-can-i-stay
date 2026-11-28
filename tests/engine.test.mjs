@@ -129,12 +129,21 @@ test('São Tomé: citizenship by donation at $95,750, data gaps in between', () 
   assert.equal(cell(short, 1).stay.label, '15 days');
   assert.equal(cell(short, 2).status, 'gap');
   assert.equal(cell(short, 2).gap.kind, 'none');
-  assert.equal(cell(short, 3).gap.kind, 'unknown');
+  assert.equal(cell(short, 4).gap.kind, 'unknown');
   assert.equal(cell(short, 5).status, 'locked');
   assert.equal(cell(short, 5).shortBudget, 5750);
   const rich = run('ST', { passports: ['US'], budget: 100000, income: 0 });
   assert.equal(cell(rich, 5).status, 'open');
   assert.equal(cell(rich, 5).route.id, 'st-citizenship-donation');
+});
+
+test('São Tomé residence is only for work, business, family or study', () => {
+  const r = run('ST', { passports: ['US'], budget: 50000, income: 10000 });
+  assert.equal(cell(r, 3).status, 'conditional');
+  assert.deepEqual(cell(r, 3).conditions.sort(), ['family-member', 'job-offer', 'own-business', 'study']);
+  const founder = run('ST', { passports: ['US'], budget: 0, income: 0, circumstances: ['own-business'] });
+  assert.equal(cell(founder, 3).status, 'open');
+  assert.equal(cell(founder, 5).years, 5); // naturalisation after 5 years of residence
 });
 
 test('São Tomé, Indian passport: eVisa needed for a visit', () => {

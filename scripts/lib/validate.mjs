@@ -6,7 +6,7 @@ export const STALE_AFTER_DAYS = 120;
 
 const TYPES = new Set([
   'visit', 'free-movement', 'remote-work', 'investment', 'property', 'deposit', 'donation',
-  'employment', 'retirement', 'family', 'ancestry', 'study', 'residence-time', 'naturalisation',
+  'employment', 'business', 'retirement', 'family', 'ancestry', 'study', 'residence-time', 'naturalisation',
 ]);
 const STATUSES = new Set(['open', 'not-yet-open', 'closed']);
 const CONFIDENCE = new Set(['high', 'medium', 'low', 'unverified']);

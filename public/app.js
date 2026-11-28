@@ -9,6 +9,15 @@ const BUDGET_STOPS = [
   1250000, 1500000, 2000000,
 ];
 const DEFAULTS = { budget: 50000, income: 4000 };
+// Plain words for route conditions the three levers can't express.
+const CIRCUMSTANCES = {
+  'job-offer': 'a job',
+  'own-business': 'your own business',
+  'family-member': 'family',
+  'spouse-of-citizen': 'a citizen spouse',
+  study: 'studies',
+  pension: 'a pension',
+};
 const MAX_PASSPORTS = 5;
 
 const $ = (id) => document.getElementById(id);
@@ -238,6 +247,10 @@ function describe(cell, c, profile) {
   if (cell.status === 'gap') {
     return { look: 'gap', tags: [], top: cell.gap.kind === 'none' ? 'No route found' : 'Data gap', via: cell.gap.note };
   }
+  if (cell.status === 'conditional') {
+    const needs = cell.conditions.map((k) => CIRCUMSTANCES[k] ?? k);
+    return { look: 'gap', tags: [], top: `Only with ${listJoin(needs, 'or')}`, via: 'Budget and income alone don\'t open this' };
+  }
   const r = cell.route;
   const tags = [];
   const isShortcut = r.level >= 4 && !r.needs?.time && r.type !== 'free-movement';
@@ -330,9 +343,9 @@ function fmtDate(iso) {
   if (!iso) return '';
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
-function listJoin(items) {
+function listJoin(items, word = 'and') {
   if (items.length <= 1) return items.join('');
-  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+  return `${items.slice(0, -1).join(', ')} ${word} ${items.at(-1)}`;
 }
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);

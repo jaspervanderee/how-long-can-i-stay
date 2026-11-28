@@ -8,8 +8,8 @@
 export const LEVELS = [
   { n: 1, name: 'Visit', hint: 'Days to months' },
   { n: 2, name: 'Long stay', hint: '1 to 2 years' },
-  { n: 3, name: 'Residence', hint: 'Renewable permits' },
-  { n: 4, name: 'Permanent', hint: 'Stay as long as you like' },
+  { n: 3, name: 'Temporary residence', hint: 'Permits you renew' },
+  { n: 4, name: 'Permanent residence', hint: 'Stay as long as you like' },
   { n: 5, name: 'Citizen', hint: 'Your country too: passport and vote' },
 ];
 
@@ -115,9 +115,9 @@ export function evaluateCountry(country, profile, ctx) {
   const have = new Set(profile.circumstances ?? []);
   // Routes that need a personal circumstance (pension, spouse, job offer...)
   // only appear once the visitor says it applies to them.
-  const routes = country.routes
-    .filter((r) => (r.needs?.circumstances ?? []).every((c) => have.has(c)))
-    .sort((a, b) => a.level - b.level);
+  const applies = (r) => (r.needs?.circumstances ?? []).every((c) => have.has(c));
+  const routes = country.routes.filter(applies).sort((a, b) => a.level - b.level);
+  const hidden = country.routes.filter((r) => !applies(r) && r.status !== 'closed');
 
   const evals = new Map();
   for (const r of routes) evals.set(r.id, evalRoute(r));
@@ -182,6 +182,13 @@ export function evaluateCountry(country, profile, ctx) {
   const cells = LEVELS.map((L) => {
     const options = all.filter((e) => e.route.level === L.n).sort(compare);
     if (!options.length) {
+      // Routes exist at this level, but only for people with a job, family,
+      // business... there. Say so instead of showing a gap.
+      const onlyIf = hidden.filter((r) => r.level === L.n);
+      if (onlyIf.length) {
+        const conditions = [...new Set(onlyIf.flatMap((r) => r.needs.circumstances))];
+        return { level: L.n, status: 'conditional', conditions, routes: onlyIf };
+      }
       return { level: L.n, status: 'gap', gap: country.levelNotes?.[L.n] ?? { kind: 'unknown', note: '' } };
     }
     return { level: L.n, ...options[0], options };

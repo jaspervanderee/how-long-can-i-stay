@@ -4,11 +4,10 @@
   "region": "West Africa, Portuguese-speaking",
   "coverage": "draft",
   "reviewed": "2026-11-28",
-  "notes": "Citizenship by donation since 1 Aug 2025 (Decree-Law 07/2025). Residence permits are not researched yet.",
+  "notes": "Citizenship by donation since 1 Aug 2025 (Decree-Law 07/2025). Residence permits exist under Law 5/2008, but only for work, your own business, family or study. No investor, retiree or remote-income residence was found on the official migration (SMF) or citizenship (CIU) sites.",
   "levelNotes": {
     "2": { "kind": "none", "note": "No nomad or long-stay visa found" },
-    "3": { "kind": "unknown", "note": "Residence permits" },
-    "4": { "kind": "unknown", "note": "Permanent residence" }
+    "4": { "kind": "unknown", "note": "Rules not published online" }
   },
   "routes": [
     {
@@ -28,6 +27,83 @@
       "checked": "2026-11-28",
       "confidence": "medium",
       "review": "The 15-day list dates from 2017 notices. Confirm on the official e-VisaST site."
+    },
+    {
+      "id": "st-residence-employment",
+      "level": 3,
+      "type": "employment",
+      "name": "Residence for a job",
+      "stay": { "months": 12, "label": "Renewable residence permit" },
+      "needs": { "circumstances": ["job-offer"] },
+      "hurdles": [
+        "Employment contract and an opinion from the ministry responsible for the sector (Law 5/2008, art. 35)",
+        "Proof of housing",
+        "Employer's company and tax papers"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "SMF: Autorização para fixação de residência (eCidadão)", "url": "https://www.smf.st/ecidadao/index.php", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Permit length, renewals and fees are not published online. The 12 months is a placeholder. Read Law 5/2008 and Decree-Law 11/2009."
+    },
+    {
+      "id": "st-residence-own-business",
+      "level": 3,
+      "type": "business",
+      "name": "Residence to run your own business",
+      "stay": { "months": 12, "label": "Renewable residence permit" },
+      "needs": { "circumstances": ["own-business"] },
+      "hurdles": [
+        "Company set up under São Tomé law, with a tax number (Law 5/2008, art. 36)",
+        "Lease or property-tax proof for the company's premises",
+        "No tax or social-security debts"
+      ],
+      "note": "No minimum investment is published",
+      "counts": true,
+      "sources": [
+        { "title": "SMF: Autorização para fixação de residência (eCidadão)", "url": "https://www.smf.st/ecidadao/index.php", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Permit length, renewals and fees are not published online. The 12 months is a placeholder. Read Law 5/2008 and Decree-Law 11/2009."
+    },
+    {
+      "id": "st-residence-family",
+      "level": 3,
+      "type": "family",
+      "name": "Residence to join family",
+      "stay": { "months": 12, "label": "Renewable residence permit" },
+      "needs": { "circumstances": ["family-member"] },
+      "hurdles": [
+        "Proof of the family tie, suitable housing and means to support the household (Law 5/2008, art. 39)"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "SMF: Autorização para fixação de residência (eCidadão)", "url": "https://www.smf.st/ecidadao/index.php", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Permit length, renewals and fees are not published online. The 12 months is a placeholder."
+    },
+    {
+      "id": "st-residence-study",
+      "level": 3,
+      "type": "study",
+      "name": "Residence to study",
+      "stay": { "months": 12, "label": "Renewable residence permit" },
+      "needs": { "circumstances": ["study"] },
+      "hurdles": [
+        "Admission to a school or exchange programme, plus proof of means"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "SMF: Autorização para fixação de residência (eCidadão)", "url": "https://www.smf.st/ecidadao/index.php", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Permit length, renewals and fees are not published online. The 12 months is a placeholder."
     },
     {
       "id": "st-citizenship-donation",
