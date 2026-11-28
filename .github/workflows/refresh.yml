@@ -1,0 +1,53 @@
+# Nightly data refresh. No approval needed: if the fresh data passes the
+# build checks and tests, it is committed straight to main. If anything
+# fails, nothing is committed and GitHub emails you about the failed run.
+name: Nightly data refresh
+
+on:
+  schedule:
+    - cron: '30 5 * * *' # 05:30 UTC, after the ECB's previous-day rates are out
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch exchange rates and visit rules
+        run: npm run fetch 2>&1 | tee fetch.log
+
+      - name: Validate and build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Commit changed data
+        run: |
+          if git diff --quiet -- data; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          {
+            echo "data: nightly refresh $(date -u +%F)"
+            echo
+            grep -E '^(fx:|visits:|  changed )' fetch.log || true
+          } > commit-message.txt
+          git commit -F commit-message.txt
+          git pull --rebase --autostash
+          git push
