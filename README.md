@@ -2,7 +2,14 @@
 
 Every legal way to stay in a country, from a short visit to citizenship. A visitor enters their passports, a one-off budget and a monthly income (both in USD). For each country they see how long they can stay today and their next hurdle.
 
-Status: front page working for 3 starter countries (Latvia, Panama, São Tomé and Príncipe). Country pages come later.
+Status: front page working for 3 starter countries (Latvia, Panama, São Tomé and Príncipe). First country page: [/latvia/](http://localhost:4321/latvia/).
+
+## Country pages
+
+Set `"page": true` in a country file and the build writes `public/<slug>/index.html` from [templates/country.html](templates/country.html), with its own title and description for search engines. [public/country.js](public/country.js) fills it from `data.json`:
+
+- **Your road to a passport:** every chain of routes that ends in citizenship (`citizenshipPaths` in the engine), showing the one you can afford, the cheapest and the fastest.
+- **Every route, level by level:** all routes including closed ones and ones that need a job or family. Each shows costs (USD and original currency), income rules, waiting time, who it's for, whether time there counts toward the next level, extra requirements and its sources.
 
 ## Run it
 
@@ -33,9 +40,13 @@ scripts/
   check.mjs           review queue: stale, unverified, low-confidence routes
   serve.mjs           local static server
 public/               the website (static: any host or the VPS can serve it;
-                      data.json is built, not committed)
-  engine.js           pure logic: profile + routes -> 5 levels (shared with tests)
-  app.js              UI: passport picker, sliders, rendering, URL state
+                      data.json and country folders are built, not committed)
+  engine.js           pure logic: profile + routes -> 5 levels, paths to citizenship
+  ui.js               shared controls (passports, budget, income), URL state, helpers
+  app.js              front page
+  country.js          country pages
+templates/
+  country.html        page shell the build copies to /<slug>/
 tests/                scenario tests against the real data
 ```
 

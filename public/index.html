@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main class="page">
@@ -18,33 +18,7 @@
       <p>Pick your passports, budget and income. Each country shows how far you can get today, and what stands between you and the next level.</p>
     </header>
 
-    <section class="controls" aria-label="Your situation">
-      <div class="card card--passports">
-        <span class="card__label" id="passport-label">Your passports</span>
-        <div class="chips" id="chips" aria-live="polite"></div>
-        <div class="picker">
-          <input id="passport-search" type="text" role="combobox" aria-labelledby="passport-label" aria-expanded="false" aria-controls="passport-list" aria-autocomplete="list" placeholder="Add a passport" autocomplete="off" spellcheck="false">
-          <ul id="passport-list" class="picker__list" role="listbox" aria-labelledby="passport-label" hidden></ul>
-        </div>
-        <span class="card__hint">Add every passport you hold</span>
-      </div>
-      <div class="card">
-        <div class="card__head">
-          <label for="budget" class="card__label">One-off budget</label>
-          <output id="budget-out" for="budget" class="card__value"></output>
-        </div>
-        <input id="budget" type="range" min="0" step="1">
-        <span class="card__hint">Money you can invest, donate or put into property</span>
-      </div>
-      <div class="card">
-        <div class="card__head">
-          <label for="income" class="card__label">Monthly income from abroad</label>
-          <output id="income-out" for="income" class="card__value"></output>
-        </div>
-        <input id="income" type="range" min="0" max="15000" step="250">
-        <span class="card__hint">Remote salary or client income, before tax</span>
-      </div>
-    </section>
+    <section class="controls" id="controls" aria-label="Your situation"></section>
 
     <section class="banner" id="banner" aria-live="polite"></section>
 

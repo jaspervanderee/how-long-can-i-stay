@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/country.js"></script>
+</head>
+<body data-country="{{CODE}}">
+  <main class="page">
+    <nav class="crumbs"><a href="/" id="back">← All countries</a></nav>
+
+    <header class="intro">
+      <span class="intro__eyebrow">{{REGION}}</span>
+      <h1>How long can I stay in {{NAME}}?</h1>
+      <p>Every legal way to stay in {{NAME}}, from a short visit to a passport. Set your passports, budget and income to see which routes are open to you.</p>
+    </header>
+
+    <section class="controls" id="controls" aria-label="Your situation"></section>
+
+    <section class="banner" id="banner" aria-live="polite"></section>
+
+    <section class="road" id="road" aria-labelledby="road-title"></section>
+
+    <section class="ladder" id="ladder" aria-label="Every route, level by level"></section>
+
+    <footer class="footer">
+      <p class="footer__note" id="data-note"></p>
+    </footer>
+  </main>
+</body>
+</html>

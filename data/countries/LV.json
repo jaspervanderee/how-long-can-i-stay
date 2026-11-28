@@ -1,8 +1,10 @@
 {
   "code": "LV",
   "name": "Latvia",
+  "demonym": "Latvian",
   "region": "EU, Schengen",
   "coverage": "draft",
+  "page": true,
   "reviewed": "2026-11-28",
   "notes": "A new Immigration Law took effect on 15 Sep 2026. It ended the property and bank-deposit routes, cut company-investment permits to 2 years and added a state investment fund route.",
   "routes": [
@@ -260,7 +262,10 @@
       "needs": {
         "time": { "years": 5, "after": { "level": 4 } }
       },
-      "keepPassport": { "anyOf": ["@LV_DUAL_OK"] },
+      "keepPassport": {
+        "anyOf": ["@LV_DUAL_OK"],
+        "label": "EU, EFTA and NATO countries, Australia, Brazil and New Zealand"
+      },
       "hurdles": [
         "Latvian language test",
         "Test on Latvian history, culture and the Constitution",

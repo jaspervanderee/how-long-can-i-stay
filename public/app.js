@@ -1,190 +1,38 @@
+// Front page: every country as a row of five levels.
 import { LEVELS, VISIT_VIA, evaluateAll, makeContext, passportsKept } from './engine.js';
-
-// Budget slider uses uneven steps: fine-grained where most people are,
-// coarser at the top. People think "I have $50k", not in route names.
-const BUDGET_STOPS = [
-  ...range(0, 100000, 5000),
-  ...range(125000, 500000, 25000),
-  ...range(600000, 1000000, 100000),
-  1250000, 1500000, 2000000,
-];
-const DEFAULTS = { budget: 50000, income: 4000 };
-// Plain words for route conditions the three levers can't express.
-const CIRCUMSTANCES = {
-  'job-offer': 'a job',
-  'own-business': 'your own business',
-  'family-member': 'family',
-  'spouse-of-citizen': 'a citizen spouse',
-  study: 'studies',
-  pension: 'a pension',
-};
-const MAX_PASSPORTS = 5;
+import {
+  CIRCUMSTANCES, dataNote, esc, fmtDate, listJoin, loadData, mountControls, readState, shortText,
+  stateQuery, toProfile, usd,
+} from './ui.js';
 
 const $ = (id) => document.getElementById(id);
-const els = {
-  chips: $('chips'),
-  search: $('passport-search'),
-  list: $('passport-list'),
-  budget: $('budget'),
-  budgetOut: $('budget-out'),
-  income: $('income'),
-  incomeOut: $('income-out'),
-  banner: $('banner'),
-  board: $('board'),
-  note: $('data-note'),
-};
+const els = { controls: $('controls'), banner: $('banner'), board: $('board'), note: $('data-note') };
 
 let data;
 let ctx;
-let names;
-const state = { passports: [], budget: DEFAULTS.budget, income: DEFAULTS.income };
+let state;
 
 init().catch((err) => {
   els.board.innerHTML = `<p class="empty-state">Could not load the data. Run <code>npm run build</code> and reload. (${esc(err.message)})</p>`;
 });
 
 async function init() {
-  data = await fetch('data.json').then((r) => {
-    if (!r.ok) throw new Error(`data.json ${r.status}`);
-    return r.json();
-  });
+  data = await loadData();
   ctx = makeContext(data);
-  names = ctx.names;
-  readUrl();
-  setupControls();
-  renderDataNote();
+  state = readState(ctx.names);
+  mountControls(els.controls, { passports: data.passports, names: ctx.names, state, onChange: render });
+  els.note.textContent = dataNote(data);
   render();
 }
-
-/* ---------- state <-> URL ---------- */
-
-function readUrl() {
-  const q = new URLSearchParams(location.search);
-  const p = (q.get('p') ?? '').split(',').map((s) => s.trim().toUpperCase()).filter((c) => names[c]);
-  state.passports = p.length ? [...new Set(p)].slice(0, MAX_PASSPORTS) : [guessPassport()];
-  const b = Number(q.get('b'));
-  state.budget = q.has('b') && Number.isFinite(b) ? nearestStop(b) : DEFAULTS.budget;
-  const i = Number(q.get('i'));
-  state.income = q.has('i') && Number.isFinite(i) ? clamp(Math.round(i / 250) * 250, 0, 15000) : DEFAULTS.income;
-}
-
-function writeUrl() {
-  // Built by hand so commas stay readable in shared links (?p=US,IN).
-  const parts = [];
-  if (state.passports.length) parts.push(`p=${state.passports.join(',')}`);
-  parts.push(`b=${state.budget}`, `i=${state.income}`);
-  history.replaceState(null, '', `${location.pathname}?${parts.join('&')}`);
-}
-
-// First guess from the browser's locale (e.g. nl-NL -> NL), else US.
-function guessPassport() {
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const region = lang?.split('-')[1]?.toUpperCase();
-    if (region && names[region]) return region;
-  }
-  return 'US';
-}
-
-/* ---------- controls ---------- */
-
-function setupControls() {
-  els.budget.max = BUDGET_STOPS.length - 1;
-  els.budget.value = BUDGET_STOPS.indexOf(state.budget);
-  els.budget.addEventListener('input', () => {
-    state.budget = BUDGET_STOPS[Number(els.budget.value)];
-    update();
-  });
-  els.income.value = state.income;
-  els.income.addEventListener('input', () => {
-    state.income = Number(els.income.value);
-    update();
-  });
-  setupPicker();
-}
-
-function setupPicker() {
-  let active = 0;
-  let matches = [];
-
-  const open = () => {
-    const q = fold(els.search.value.trim());
-    matches = data.passports
-      .filter((p) => !state.passports.includes(p.code))
-      .filter((p) => !q || fold(p.name).includes(q) || p.code.toLowerCase() === q)
-      .sort((a, b) => (q ? Number(!fold(a.name).startsWith(q)) - Number(!fold(b.name).startsWith(q)) : 0))
-      .slice(0, 8);
-    active = 0;
-    paint();
-    els.list.hidden = false;
-    els.search.setAttribute('aria-expanded', 'true');
-  };
-  const close = () => {
-    els.list.hidden = true;
-    els.search.setAttribute('aria-expanded', 'false');
-    els.search.removeAttribute('aria-activedescendant');
-  };
-  const paint = () => {
-    if (state.passports.length >= MAX_PASSPORTS) {
-      els.list.innerHTML = `<li class="empty" role="option" aria-disabled="true">Up to ${MAX_PASSPORTS} passports</li>`;
-      return;
-    }
-    els.list.innerHTML = matches.length
-      ? matches.map((p, i) => `<li id="opt-${p.code}" role="option" data-code="${p.code}" aria-selected="${i === active}">${esc(p.name)}</li>`).join('')
-      : '<li class="empty" role="option" aria-disabled="true">No match</li>';
-    if (matches[active]) els.search.setAttribute('aria-activedescendant', `opt-${matches[active].code}`);
-  };
-  const pick = (code) => {
-    if (!code || state.passports.includes(code) || state.passports.length >= MAX_PASSPORTS) return;
-    state.passports.push(code);
-    els.search.value = '';
-    close();
-    update();
-  };
-
-  els.search.addEventListener('focus', open);
-  els.search.addEventListener('input', open);
-  els.search.addEventListener('blur', () => setTimeout(close, 120));
-  els.search.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (els.list.hidden) open(); else { active = Math.min(active + 1, matches.length - 1); paint(); } }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); paint(); }
-    else if (e.key === 'Enter') { e.preventDefault(); pick(matches[active]?.code); }
-    else if (e.key === 'Escape') { close(); }
-    else if (e.key === 'Backspace' && !els.search.value && state.passports.length) { state.passports.pop(); update(); open(); }
-  });
-  els.list.addEventListener('mousedown', (e) => {
-    const li = e.target.closest('li[data-code]');
-    if (li) { e.preventDefault(); pick(li.dataset.code); }
-  });
-  els.chips.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-remove]');
-    if (!btn) return;
-    state.passports = state.passports.filter((c) => c !== btn.dataset.remove);
-    update();
-    els.search.focus();
-  });
-}
-
-function update() {
-  writeUrl();
-  render();
-}
-
-/* ---------- rendering ---------- */
 
 function render() {
-  els.chips.innerHTML = state.passports
-    .map((c) => `<span class="chip">${esc(names[c])}<button type="button" data-remove="${c}" aria-label="Remove ${esc(names[c])}">×</button></span>`)
-    .join('');
-  els.budgetOut.textContent = usd(state.budget);
-  els.incomeOut.textContent = usd(state.income);
-
   if (!state.passports.length) {
     els.banner.innerHTML = '<span class="banner__label">Add a passport to see where you can stay</span>';
     els.board.innerHTML = '';
     return;
   }
 
-  const profile = { passports: state.passports, budget: state.budget, income: state.income, circumstances: [] };
+  const profile = toProfile(state);
   const result = evaluateAll(data, profile, ctx);
 
   els.banner.innerHTML = result.best
@@ -217,13 +65,17 @@ function rowHtml(c, profile) {
     ? '<div class="cell cell--open cell--citizen"><span class="cell__top">You are a citizen</span><span class="cell__via">Live and work without limits</span></div>'
     : c.cells.map((cell) => cellHtml(cell, c, profile)).join('');
 
+  const page = c.country.page ? `/${c.country.slug}/?${stateQuery(state)}` : null;
+  const title = page ? `<a class="country__link" href="${page}">${esc(c.name)}</a>` : esc(c.name);
+
   return `<article class="grid row" aria-label="${esc(c.name)}">
     <div class="country">
-      <h2>${esc(c.name)}</h2>
+      <h2>${title}</h2>
       <span class="country__region">${esc(c.region)}</span>
       <span class="country__label">Longest stay today</span>
       <span class="country__headline">${headline}</span>
       ${lines.join('')}
+      ${page ? `<a class="country__more" href="${page}">See every route →</a>` : ''}
     </div>
     ${cells}
   </article>`;
@@ -264,9 +116,9 @@ function describe(cell, c, profile) {
 
   const kept = passportsKept(r, profile, ctx);
   if (kept && (cell.status === 'open' || cell.status === 'later')) {
-    if (!kept.lose.length) note = `You can keep your ${listJoin(kept.keep.map((p) => names[p]))} passport`;
+    if (!kept.lose.length) note = `You can keep your ${listJoin(kept.keep.map((p) => ctx.names[p]))} passport`;
     else if (!kept.keep.length) note = 'You would have to give up your current passport';
-    else note = `You keep ${listJoin(kept.keep.map((p) => names[p]))}, but give up ${listJoin(kept.lose.map((p) => names[p]))}`;
+    else note = `You keep ${listJoin(kept.keep.map((p) => ctx.names[p]))}, but give up ${listJoin(kept.lose.map((p) => ctx.names[p]))}`;
   }
 
   switch (cell.status) {
@@ -314,53 +166,4 @@ function needText(cell) {
   if (cell.cost) parts.push(usd(cell.cost));
   if (cell.income) parts.push(`${usd(cell.income)}/month`);
   return `Needs ${parts.join(' + ')}`;
-}
-
-function shortText(cell) {
-  const parts = [];
-  if (cell.shortBudget > 0) parts.push(usd(cell.shortBudget));
-  if (cell.shortIncome > 0) parts.push(`${usd(cell.shortIncome)}/month`);
-  return `${parts.join(' and ')} short`;
-}
-
-function renderDataNote() {
-  const eur = data.fx.usdPer.EUR;
-  const visits = data.visitsMeta?.upstreamUpdated;
-  els.note.textContent = [
-    `Draft data, reviewed ${fmtDate(data.reviewed.newest)}.`,
-    `Euro amounts converted at €1 = $${eur.toFixed(4)} (ECB, ${fmtDate(data.fx.date)}) and rounded to $100.`,
-    visits ? `Visit rules from the Passport Index dataset (updated ${fmtDate(visits)}).` : '',
-    'Not legal advice. Check official sources before you apply.',
-  ].filter(Boolean).join(' ');
-}
-
-/* ---------- helpers ---------- */
-
-function usd(n) {
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
-function fmtDate(iso) {
-  if (!iso) return '';
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-}
-function listJoin(items, word = 'and') {
-  if (items.length <= 1) return items.join('');
-  return `${items.slice(0, -1).join(', ')} ${word} ${items.at(-1)}`;
-}
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
-}
-function fold(s) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
-function range(from, to, step) {
-  const out = [];
-  for (let v = from; v <= to; v += step) out.push(v);
-  return out;
-}
-function nearestStop(v) {
-  return BUDGET_STOPS.reduce((best, s) => (Math.abs(s - v) < Math.abs(best - v) ? s : best), BUDGET_STOPS[0]);
-}
-function clamp(v, lo, hi) {
-  return Math.min(hi, Math.max(lo, v));
 }

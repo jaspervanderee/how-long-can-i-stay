@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { evaluateAll, evaluateCountry, makeContext, parseVisit } from '../public/engine.js';
+import { citizenshipPaths, evaluateAll, evaluateCountry, makeContext, parseVisit } from '../public/engine.js';
 
 const data = JSON.parse(await readFile(new URL('../public/data.json', import.meta.url), 'utf8'));
 const ctx = makeContext(data);
@@ -161,6 +161,38 @@ test('Second passport: best visit and eligibility across both', () => {
 test('Holding the country passport shows citizen', () => {
   const r = run('LV', { passports: ['LV'], budget: 0, income: 0 });
   assert.equal(r.citizen, true);
+});
+
+const paths = (code, profile) => citizenshipPaths(country(code), { circumstances: [], ...profile }, ctx);
+const ids = (p) => p.steps.map((s) => s.route.id);
+
+test('Latvia paths: company investment, 10 years, short of budget at $50k', () => {
+  const p = paths('LV', { passports: ['US'], budget: 50000, income: 0 });
+  assert.deepEqual(ids(p.cheapest), ['lv-company-investment', 'lv-permanent', 'lv-naturalisation']);
+  assert.equal(p.cheapest.years, 10);
+  assert.equal(p.cheapest.shortBudget, p.cheapest.cost - 50000);
+  assert.equal(p.affordable, null);
+  // The fund route is not running yet, so it is never offered as a path
+  assert.ok(![p.cheapest, p.fastest].some((x) => ids(x).includes('lv-investment-fund')));
+});
+
+test('Latvia paths: EU citizens go through free movement at no cost', () => {
+  const p = paths('LV', { passports: ['DE'], budget: 0, income: 0 });
+  assert.deepEqual(ids(p.affordable), ['lv-eu-registration', 'lv-eu-permanent', 'lv-naturalisation']);
+  assert.equal(p.affordable.cost, 0);
+});
+
+test('Latvia paths: none for Russian passports (investment routes barred)', () => {
+  const p = paths('LV', { passports: ['RU'], budget: 1000000, income: 0 });
+  assert.equal(p.all.length, 0);
+});
+
+test('Panama paths: cheapest is reforestation (7 years), fastest is Qualified Investor (5 years)', () => {
+  const p = paths('PA', { passports: ['NL'], budget: 100000, income: 0 });
+  assert.deepEqual(ids(p.cheapest), ['pa-reforestation', 'pa-permanent-after-provisional', 'pa-naturalisation']);
+  assert.equal(p.cheapest.years, 7);
+  assert.deepEqual(ids(p.fastest), ['pa-qualified-investor-new', 'pa-naturalisation']);
+  assert.equal(p.affordable, p.cheapest);
 });
 
 test('Countries are ranked by the longest stay open today', () => {

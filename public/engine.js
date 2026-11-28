@@ -155,7 +155,7 @@ export function evaluateCountry(country, profile, ctx) {
       // plus the years required on it.
       let best = null;
       for (const p of evals.values()) {
-        if (!qualifies(p.route, t, r)) continue;
+        if (!countsToward(p.route, t, r)) continue;
         if (p.status !== 'open' && p.status !== 'later') continue;
         const years = p.years + t.years;
         if (!best || years < best.years) best = { years, from: p.route };
@@ -169,13 +169,6 @@ export function evaluateCountry(country, profile, ctx) {
     else if (r.status === 'not-yet-open') e.status = 'pending';
     else e.status = e.years > 0 ? 'later' : 'open';
     return e;
-  }
-
-  // Does time on route p count toward route target's time requirement?
-  function qualifies(p, t, target) {
-    if (p.level >= target.level) return false;
-    if (t.after.routes) return t.after.routes.includes(p.id);
-    return p.level >= t.after.level && p.counts !== false;
   }
 
   const all = [...evals.values()];
@@ -210,7 +203,76 @@ export function evaluateCountry(country, profile, ctx) {
     : last.status === 'later' ? { status: 'later', years: last.years, route: last.route }
     : null;
 
-  return { code: country.code, name: country.name, region: country.region, country, citizen: false, cells, top, next, headline, citizenship };
+  return {
+    code: country.code, name: country.name, region: country.region, country, citizen: false,
+    cells, top, next, headline, citizenship,
+    byId: Object.fromEntries(evals), // every evaluated route
+    hidden, // routes that need a circumstance the visitor hasn't declared
+  };
+}
+
+// Does time on route p count toward route target's time requirement t?
+export function countsToward(p, t, target) {
+  if (p.level >= target.level) return false;
+  if (t.after.routes) return t.after.routes.includes(p.id);
+  return p.level >= t.after.level && p.counts !== false;
+}
+
+// Every chain of routes that ends in citizenship and is usable with these
+// passports (and declared circumstances), regardless of budget. Each path
+// lists its steps with the year you reach them, the total one-off cost and
+// the highest income it requires. Returns the fastest, the cheapest and the
+// fastest one this visitor can afford today.
+export function citizenshipPaths(country, profile, ctx) {
+  const have = new Set(profile.circumstances ?? []);
+  const usable = country.routes.filter((r) =>
+    r.status !== 'closed'
+    && (r.needs?.circumstances ?? []).every((c) => have.has(c))
+    && isEligible(r, profile, ctx));
+
+  const memo = new Map();
+  const chains = (r) => {
+    if (memo.has(r.id)) return memo.get(r.id);
+    const t = r.needs?.time;
+    let out;
+    if (!t) out = [[{ route: r, at: 0 }]];
+    else {
+      out = [];
+      for (const p of usable) {
+        if (!countsToward(p, t, r)) continue;
+        for (const chain of chains(p)) out.push([...chain, { route: r, at: chain.at(-1).at + t.years }]);
+      }
+    }
+    memo.set(r.id, out);
+    return out;
+  };
+
+  const all = usable
+    .filter((r) => r.level === 5)
+    .flatMap(chains)
+    .map((steps) => {
+      const cost = steps.reduce((s, x) => s + sum(x.route.needs?.budget ?? []), 0);
+      const income = Math.max(0, ...steps.map((x) => x.route.needs?.income?.usd ?? x.route.needs?.income?.amount ?? 0));
+      const pending = steps.some((x) => x.route.status === 'not-yet-open');
+      const shortBudget = Math.max(0, cost - profile.budget);
+      const shortIncome = Math.max(0, income - profile.income);
+      return {
+        steps, years: steps.at(-1).at, cost, income, pending, shortBudget, shortIncome,
+        affordable: !pending && shortBudget === 0 && shortIncome === 0,
+      };
+    });
+
+  const by = (...keys) => (a, b) => {
+    for (const k of keys) if (a[k] !== b[k]) return a[k] - b[k];
+    return 0;
+  };
+  const running = all.filter((p) => !p.pending);
+  return {
+    all,
+    fastest: [...running].sort(by('years', 'cost', 'income'))[0] ?? null,
+    cheapest: [...running].sort(by('cost', 'income', 'years'))[0] ?? null,
+    affordable: running.filter((p) => p.affordable).sort(by('years', 'cost'))[0] ?? null,
+  };
 }
 
 function compare(a, b) {
@@ -260,4 +322,4 @@ export function passportsKept(route, profile, ctx) {
   };
 }
 
-export { VISIT_VIA };
+export { VISIT_VIA, RANK };

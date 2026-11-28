@@ -1,8 +1,8 @@
 // Validates the curated data and compiles it into public/data.json, the only
 // file the website loads. Amounts stay in their original currency in
 // data/countries/*.json and are converted to USD here with the latest ECB rate.
-import { writeFile } from 'node:fs/promises';
-import { DATA_DIR, PUBLIC_DIR, path, readCountries, readJson } from './lib/files.mjs';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { DATA_DIR, PUBLIC_DIR, ROOT, path, readCountries, readJson } from './lib/files.mjs';
 import { expandGroups, validate } from './lib/validate.mjs';
 
 const [countries, groups, passports, visits, visitsMeta, fx] = await Promise.all([
@@ -32,6 +32,7 @@ const toUsd = (amount, currency) => {
 const compiled = countries
   .map(({ data: c }) => ({
     ...c,
+    slug: slugify(c.name),
     routes: c.routes.map((r) => {
       if (!r.needs) return r;
       const needs = { ...r.needs };
@@ -57,5 +58,38 @@ const out = {
 };
 
 await writeFile(path.join(PUBLIC_DIR, 'data.json'), JSON.stringify(out));
+
+// Country pages: one static HTML shell per country with `page: true`, at
+// /<slug>/, so each has its own URL, title and description for search
+// engines. country.js fills in the content from data.json.
+const template = await readFile(path.join(ROOT, 'templates', 'country.html'), 'utf8');
+const pages = [];
+for (const c of compiled) {
+  const dir = path.join(PUBLIC_DIR, c.slug);
+  await rm(dir, { recursive: true, force: true });
+  if (!c.page) continue;
+  const levels = new Set(c.routes.map((r) => r.level));
+  const vars = {
+    CODE: c.code,
+    NAME: c.name,
+    REGION: c.region,
+    TITLE: `How long can I stay in ${c.name}? Every route from visit to citizenship`,
+    DESCRIPTION: `All ${c.routes.length} legal ways to stay in ${c.name}${levels.has(5) ? ', from a short visit to citizenship' : ''}: costs, income rules, waiting times and sources, checked ${c.reviewed}.`,
+  };
+  const html = template.replace(/\{\{(\w+)\}\}/g, (m, key) => (key in vars ? escapeHtml(vars[key]) : m));
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), html);
+  pages.push(`/${c.slug}/`);
+}
+
 const routeCount = compiled.reduce((n, c) => n + c.routes.length, 0);
 console.log(`\nBuilt public/data.json: ${compiled.length} countries, ${routeCount} routes, ${warnings.length} warning(s).`);
+if (pages.length) console.log(`Country pages: ${pages.join(', ')}`);
+
+function slugify(name) {
+  return name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
