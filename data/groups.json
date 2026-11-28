@@ -1,0 +1,43 @@
+{
+  "EU": {
+    "name": "European Union",
+    "members": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"],
+    "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+    "checked": "2026-11-28"
+  },
+  "EFTA": {
+    "name": "European Free Trade Association",
+    "members": ["IS", "LI", "NO", "CH"],
+    "source": "https://www.efta.int/about-efta/efta-member-states",
+    "checked": "2026-11-28"
+  },
+  "EU_EEA_CH": {
+    "name": "EU free movement (EU, EEA and Switzerland)",
+    "members": ["@EU", "IS", "LI", "NO", "CH"],
+    "source": "https://eur-lex.europa.eu/eli/dir/2004/38/oj",
+    "checked": "2026-11-28"
+  },
+  "NATO": {
+    "name": "NATO members",
+    "members": ["AL", "BE", "BG", "CA", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IT", "LV", "LT", "LU", "ME", "NL", "MK", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "TR", "GB", "US"],
+    "source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+    "checked": "2026-11-28"
+  },
+  "RU_BY": {
+    "name": "Russia and Belarus",
+    "members": ["RU", "BY"]
+  },
+  "LV_DUAL_OK": {
+    "name": "Latvia: may keep this citizenship when naturalising",
+    "members": ["@EU", "@EFTA", "@NATO", "AU", "BR", "NZ"],
+    "source": "https://www.pmlp.gov.lv/en/naturalisation",
+    "checked": "2026-11-28"
+  },
+  "PA_FRIENDLY": {
+    "name": "Panama Friendly Nations list",
+    "members": ["AD", "AR", "AU", "AT", "BE", "BR", "CA", "CL", "CR", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GB", "GR", "HK", "HU", "IE", "IL", "JP", "LV", "LI", "LT", "LU", "MT", "MC", "ME", "NL", "NZ", "NO", "PL", "PT", "SM", "RS", "SG", "SK", "ZA", "KR", "ES", "SE", "CH", "US", "UY", "PE", "MX", "PY", "EC"],
+    "source": "https://kraemerlaw.com/en/articles/panama-friendly-nations-visa/",
+    "checked": "2026-11-28",
+    "note": "51 countries per a law firm list updated 16 Nov 2026, including Ecuador (Executive Decree 16 of 31 Aug 2026). Verify against the decree text."
+  }
+}

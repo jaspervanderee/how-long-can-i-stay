@@ -1,0 +1,280 @@
+{
+  "code": "LV",
+  "name": "Latvia",
+  "region": "EU, Schengen",
+  "coverage": "draft",
+  "reviewed": "2026-11-28",
+  "notes": "A new Immigration Law took effect on 15 Sep 2026. It ended the property and bank-deposit routes, cut company-investment permits to 2 years and added a state investment fund route.",
+  "routes": [
+    {
+      "id": "lv-visit",
+      "level": 1,
+      "type": "visit",
+      "name": "Schengen visit",
+      "visit": {
+        "daysLabel": "{days} days in any 180",
+        "visaDays": 90,
+        "visaLabel": "Schengen visa from an embassy"
+      },
+      "counts": false,
+      "sources": [
+        { "title": "Passport Index dataset", "url": "https://github.com/imorte/passport-index-data", "kind": "dataset" },
+        { "title": "European Commission: Schengen visa policy", "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-eu-visit",
+      "level": 1,
+      "type": "free-movement",
+      "name": "EU free movement",
+      "eligible": { "anyOf": ["@EU_EEA_CH"] },
+      "stay": { "months": null, "label": "No limit" },
+      "counts": false,
+      "sources": [
+        { "title": "Directive 2004/38/EC (free movement)", "url": "https://eur-lex.europa.eu/eli/dir/2004/38/oj", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-eu-long-stay",
+      "level": 2,
+      "type": "free-movement",
+      "name": "EU free movement",
+      "eligible": { "anyOf": ["@EU_EEA_CH"] },
+      "stay": { "months": null, "label": "Live and work freely" },
+      "note": "Register after 3 months",
+      "counts": false,
+      "sources": [
+        { "title": "Directive 2004/38/EC (free movement)", "url": "https://eur-lex.europa.eu/eli/dir/2004/38/oj", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-remote-work-visa",
+      "level": 2,
+      "type": "remote-work",
+      "name": "Remote work visa",
+      "stay": { "months": 12, "label": "1 year" },
+      "needs": {
+        "income": {
+          "amount": 4213,
+          "currency": "EUR",
+          "per": "month",
+          "basis": "2.5 × Latvia's average gross monthly wage of the previous year (Central Statistical Bureau)"
+        }
+      },
+      "hurdles": [
+        "Employer or own business registered in an OECD country",
+        "At least 6 months with that employer, or 6 months of self-employed income",
+        "Health insurance of at least €42,600",
+        "No right to work for Latvian employers"
+      ],
+      "note": "Employer or own business must be in an OECD country",
+      "counts": false,
+      "sources": [
+        { "title": "PMLP: Obtaining a long-stay visa for remote work (updated 11 Feb 2026)", "url": "https://pmlp.gov.lv/en/article/obtaining-long-stay-visa-remote-work", "kind": "official" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high",
+      "review": "The official page says one year. Some advisers report one renewal for a second year; confirm with PMLP."
+    },
+    {
+      "id": "lv-company-investment",
+      "level": 3,
+      "type": "investment",
+      "name": "Company investment",
+      "eligible": { "noneOf": ["@RU_BY"] },
+      "stay": { "months": 24, "label": "2-year permits, renewable" },
+      "needs": {
+        "budget": [
+          { "label": "Equity in a small Latvian company (up to 50 staff and €10m turnover)", "amount": 50000, "currency": "EUR", "kind": "investment" },
+          { "label": "Payment to the state budget", "amount": 10000, "currency": "EUR", "kind": "fee" }
+        ]
+      },
+      "hurdles": [
+        "Company must pay at least €40,000 a year in Latvian taxes to renew",
+        "At most 10 foreign investors per company on this route"
+      ],
+      "note": "Company must also pay €40k (about $44k) in tax a year",
+      "counts": true,
+      "sources": [
+        { "title": "PMLP: Share capital investor (pre-reform page, updated 22 Apr 2022)", "url": "https://www.pmlp.gov.lv/en/share-capital-investor", "kind": "official" },
+        { "title": "COBALT: New Immigration Law in Latvia (16 Jun 2026)", "url": "https://www.cobalt.legal/news-cases/new-immigration-law-latvia-employers-investors-temporary-residence-holders/", "kind": "secondary" },
+        { "title": "IMI Daily: Latvia promulgates new Immigration Law (3 Sep 2026)", "url": "https://www.imidaily.com/?p=142468", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "The €40,000 annual tax figure comes from the old law. COBALT says it is unchanged; confirm in the new law on likumi.lv."
+    },
+    {
+      "id": "lv-company-investment-large",
+      "level": 3,
+      "type": "investment",
+      "name": "Company investment (larger company)",
+      "eligible": { "noneOf": ["@RU_BY"] },
+      "stay": { "months": 24, "label": "2-year permits, renewable" },
+      "needs": {
+        "budget": [
+          { "label": "Equity in a Latvian company with over 50 staff and €10m turnover", "amount": 100000, "currency": "EUR", "kind": "investment" },
+          { "label": "Payment to the state budget", "amount": 10000, "currency": "EUR", "kind": "fee" }
+        ]
+      },
+      "counts": true,
+      "sources": [
+        { "title": "PMLP: Share capital investor (pre-reform page)", "url": "https://www.pmlp.gov.lv/en/share-capital-investor", "kind": "official" },
+        { "title": "IMI Daily: Latvia promulgates new Immigration Law (3 Sep 2026)", "url": "https://www.imidaily.com/?p=142468", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "lv-investment-fund",
+      "level": 3,
+      "type": "investment",
+      "name": "State investment fund",
+      "status": "not-yet-open",
+      "eligible": { "noneOf": ["@RU_BY"] },
+      "stay": { "months": 60, "label": "Up to 5 years" },
+      "needs": {
+        "budget": [
+          { "label": "Investment through a state-established alternative investment fund manager, held for at least 5 years", "amount": 150000, "currency": "EUR", "kind": "investment" },
+          { "label": "Payment to the state budget", "amount": 10000, "currency": "EUR", "kind": "fee" }
+        ]
+      },
+      "note": "In the law since 15 Sep 2026, but the fund is not running yet",
+      "counts": true,
+      "sources": [
+        { "title": "COBALT: New Immigration Law in Latvia (16 Jun 2026)", "url": "https://www.cobalt.legal/news-cases/new-immigration-law-latvia-employers-investors-temporary-residence-holders/", "kind": "secondary" },
+        { "title": "IMI Daily: Latvia promulgates new Immigration Law (3 Sep 2026)", "url": "https://www.imidaily.com/?p=142468", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "lv-property",
+      "level": 3,
+      "type": "property",
+      "name": "Property investment",
+      "status": "closed",
+      "closedOn": "2026-09-15",
+      "stay": { "months": 60, "label": "Was up to 5 years" },
+      "needs": {
+        "budget": [
+          { "label": "Latvian real estate", "amount": 250000, "currency": "EUR", "kind": "property" }
+        ]
+      },
+      "note": "Abolished by the new Immigration Law. Applications filed up to 14 Sep 2026 are still assessed under the old rules.",
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Latvia promulgates new Immigration Law (3 Sep 2026)", "url": "https://www.imidaily.com/?p=142468", "kind": "secondary" },
+        { "title": "Fragomen: Latvia wide-ranging reforms (27 Oct 2026)", "url": "https://www.fragomen.com/insights/latvia-wide-ranging-reforms-include-changing-temporary-residence-permit-grant-periods-ending-two-residence-by-investment-pathways.html", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-bank-deposit",
+      "level": 3,
+      "type": "deposit",
+      "name": "Subordinated bank deposit",
+      "status": "closed",
+      "closedOn": "2026-09-15",
+      "stay": { "months": 60, "label": "Was up to 5 years" },
+      "needs": {
+        "budget": [
+          { "label": "Subordinated liabilities with a Latvian bank", "amount": 280000, "currency": "EUR", "kind": "deposit" }
+        ]
+      },
+      "note": "Abolished by the new Immigration Law on 15 Sep 2026.",
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Latvia promulgates new Immigration Law (3 Sep 2026)", "url": "https://www.imidaily.com/?p=142468", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-eu-registration",
+      "level": 3,
+      "type": "free-movement",
+      "name": "EU registration certificate",
+      "eligible": { "anyOf": ["@EU_EEA_CH"] },
+      "stay": { "months": null, "label": "No time limit" },
+      "counts": true,
+      "sources": [
+        { "title": "Directive 2004/38/EC (free movement)", "url": "https://eur-lex.europa.eu/eli/dir/2004/38/oj", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-permanent",
+      "level": 4,
+      "type": "residence-time",
+      "name": "After 5 years of residence",
+      "eligible": { "noneOf": ["@EU_EEA_CH"] },
+      "stay": { "months": null, "label": "Permanent" },
+      "needs": {
+        "time": { "years": 5, "after": { "level": 3 } }
+      },
+      "hurdles": [
+        "Latvian language test",
+        "Proof of savings (the new law replaced the regular-income test)"
+      ],
+      "note": "Plus a Latvian language test",
+      "counts": true,
+      "sources": [
+        { "title": "Fragomen: Latvia wide-ranging reforms (27 Oct 2026)", "url": "https://www.fragomen.com/insights/latvia-wide-ranging-reforms-include-changing-temporary-residence-permit-grant-periods-ending-two-residence-by-investment-pathways.html", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Add the new Immigration Law article on likumi.lv. Confirm the language level (A2 under the old law) and the 5 years of continuous temporary residence."
+    },
+    {
+      "id": "lv-eu-permanent",
+      "level": 4,
+      "type": "residence-time",
+      "name": "EU permanent residence",
+      "eligible": { "anyOf": ["@EU_EEA_CH"] },
+      "stay": { "months": null, "label": "Permanent" },
+      "needs": {
+        "time": { "years": 5, "after": { "routes": ["lv-eu-registration"] } }
+      },
+      "counts": true,
+      "sources": [
+        { "title": "Directive 2004/38/EC, Article 16 (permanent residence)", "url": "https://eur-lex.europa.eu/eli/dir/2004/38/oj", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "lv-naturalisation",
+      "level": 5,
+      "type": "naturalisation",
+      "name": "Naturalisation",
+      "stay": { "months": null, "label": "For life" },
+      "needs": {
+        "time": { "years": 5, "after": { "level": 4 } }
+      },
+      "keepPassport": { "anyOf": ["@LV_DUAL_OK"] },
+      "hurdles": [
+        "Latvian language test",
+        "Test on Latvian history, culture and the Constitution",
+        "Text of the national anthem",
+        "Legal source of income"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "PMLP: Naturalisation (updated 17 Oct 2025)", "url": "https://www.pmlp.gov.lv/en/naturalisation", "kind": "official" },
+        { "title": "PMLP: Dual citizenship (updated 24 Jul 2026)", "url": "https://pmlp.gov.lv/en/dual-citizenship", "kind": "official" },
+        { "title": "Citizenship Law (likumi.lv)", "url": "https://likumi.lv/ta/en/en/id/57512-citizenship-law", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    }
+  ]
+}

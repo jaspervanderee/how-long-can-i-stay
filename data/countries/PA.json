@@ -1,0 +1,305 @@
+{
+  "code": "PA",
+  "name": "Panama",
+  "region": "Central America",
+  "coverage": "draft",
+  "reviewed": "2026-11-28",
+  "notes": "Executive Decree 17 (8 Sep 2026) replaced the Qualified Investor rules: $300k for a first-sale property, $500k for resale.",
+  "routes": [
+    {
+      "id": "pa-visit",
+      "level": 1,
+      "type": "visit",
+      "name": "Visa-free visit",
+      "visit": {
+        "daysLabel": "{days} days",
+        "visaLabel": "Panama visa from an embassy"
+      },
+      "counts": false,
+      "sources": [
+        { "title": "Passport Index dataset", "url": "https://github.com/imorte/passport-index-data", "kind": "dataset" },
+        { "title": "Wikipedia: Visa policy of Panama (90 days; 180 for US and Canada)", "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Panama", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "pa-remote-worker",
+      "level": 2,
+      "type": "remote-work",
+      "name": "Remote worker visa",
+      "stay": { "months": 18, "label": "Up to 18 months" },
+      "needs": {
+        "income": { "amount": 3000, "currency": "USD", "per": "month", "basis": "Foreign income from a foreign employer or your own clients" }
+      },
+      "hurdles": [
+        "Income must come from outside Panama",
+        "Health insurance valid in Panama",
+        "9 months, renewable once for 9 more"
+      ],
+      "counts": false,
+      "sources": [
+        { "title": "Fragomen: Panama short-term remote work visa introduced", "url": "https://www.fragomen.com/insights/short-term-remote-work-visa-introduced.html", "kind": "secondary" },
+        { "title": "Chambers: Panama short-stay visa as a remote worker", "url": "https://chambers.com/articles/panama-short-stay-visa-as-a-remote-worker", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Find the decree on gacetaoficial.gob.pa and the SNM (migracion.gob.pa) page. Sources disagree on the decree number."
+    },
+    {
+      "id": "pa-reforestation",
+      "level": 3,
+      "type": "investment",
+      "name": "Reforestation investment",
+      "stay": { "months": 24, "label": "2 years, then permanent" },
+      "needs": {
+        "budget": [
+          { "label": "Government-certified reforestation land", "amount": 90000, "currency": "USD", "kind": "investment" },
+          { "label": "Maintenance and management (up to 8 years)", "amount": 10000, "currency": "USD", "kind": "investment" }
+        ]
+      },
+      "hurdles": [
+        "Each dependant adds $2,000 to the investment",
+        "Keep the investment for 5 years after permanent residence"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Reforestation Visa (updated 16 Nov 2026)", "url": "https://kraemerlaw.com/immigration/panama-reforestation-visa/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-friendly-nations-property",
+      "level": 3,
+      "type": "property",
+      "name": "Friendly Nations: property",
+      "eligible": { "anyOf": ["@PA_FRIENDLY"] },
+      "stay": { "months": 24, "label": "2 years, then permanent" },
+      "needs": {
+        "budget": [
+          { "label": "Real estate in Panama", "amount": 200000, "currency": "USD", "kind": "property" }
+        ]
+      },
+      "note": "Listed passports only",
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Friendly Nations Visa (updated 16 Nov 2026)", "url": "https://kraemerlaw.com/en/articles/panama-friendly-nations-visa/", "kind": "secondary" },
+        { "title": "Legal 500: Panama includes Ecuador in the list of Friendly Nations (8 Oct 2026)", "url": "https://www.legal500.com/intelligence/panama/immigration/panama-includes-ecuador-in-the-list-of-friendly-nations", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-friendly-nations-deposit",
+      "level": 3,
+      "type": "deposit",
+      "name": "Friendly Nations: bank deposit",
+      "eligible": { "anyOf": ["@PA_FRIENDLY"] },
+      "stay": { "months": 24, "label": "2 years, then permanent" },
+      "needs": {
+        "budget": [
+          { "label": "3-year fixed-term deposit in a Panamanian bank", "amount": 200000, "currency": "USD", "kind": "deposit" }
+        ]
+      },
+      "note": "Listed passports only. The deposit stays yours.",
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Friendly Nations Visa (updated 16 Nov 2026)", "url": "https://kraemerlaw.com/en/articles/panama-friendly-nations-visa/", "kind": "secondary" },
+        { "title": "Legal 500: Panama includes Ecuador in the list of Friendly Nations (8 Oct 2026)", "url": "https://www.legal500.com/intelligence/panama/immigration/panama-includes-ecuador-in-the-list-of-friendly-nations", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-friendly-nations-job",
+      "level": 3,
+      "type": "employment",
+      "name": "Friendly Nations: job offer",
+      "eligible": { "anyOf": ["@PA_FRIENDLY"] },
+      "stay": { "months": 24, "label": "2 years, then permanent" },
+      "needs": {
+        "circumstances": ["job-offer"]
+      },
+      "hurdles": ["Employment contract with a Panamanian company, plus a work permit"],
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Friendly Nations Visa (updated 16 Nov 2026)", "url": "https://kraemerlaw.com/en/articles/panama-friendly-nations-visa/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-permanent-after-provisional",
+      "level": 4,
+      "type": "residence-time",
+      "name": "After 2 years of provisional residence",
+      "stay": { "months": null, "label": "Permanent" },
+      "needs": {
+        "time": {
+          "years": 2,
+          "after": { "routes": ["pa-reforestation", "pa-friendly-nations-property", "pa-friendly-nations-deposit", "pa-friendly-nations-job"] }
+        }
+      },
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Friendly Nations Visa", "url": "https://kraemerlaw.com/en/articles/panama-friendly-nations-visa/", "kind": "secondary" },
+        { "title": "Kraemer & Kraemer: Panama Reforestation Visa", "url": "https://kraemerlaw.com/immigration/panama-reforestation-visa/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-qualified-investor-new",
+      "level": 4,
+      "type": "property",
+      "name": "Qualified Investor: new property",
+      "stay": { "months": null, "label": "Permanent from day one" },
+      "needs": {
+        "budget": [
+          { "label": "First-sale property bought from the developer (off-plan allowed)", "amount": 300000, "currency": "USD", "kind": "property" }
+        ]
+      },
+      "hurdles": ["Keep the investment for 5 years and file proof every year"],
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Panama sets $500k minimum for resale property, keeps new developments at $300k (updated 18 Nov 2026)", "url": "https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/", "kind": "secondary" },
+        { "title": "Gaceta Oficial de Panamá (Executive Decree 17 of 8 Sep 2026, Gaceta 30613)", "url": "https://www.gacetaoficial.gob.pa/", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "pa-qualified-investor-resale",
+      "level": 4,
+      "type": "property",
+      "name": "Qualified Investor: resale property",
+      "stay": { "months": null, "label": "Permanent from day one" },
+      "needs": {
+        "budget": [
+          { "label": "Resale (previously owned or occupied) property", "amount": 500000, "currency": "USD", "kind": "property" }
+        ]
+      },
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Panama sets $500k minimum for resale property (updated 18 Nov 2026)", "url": "https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "pa-qualified-investor-securities",
+      "level": 4,
+      "type": "investment",
+      "name": "Qualified Investor: securities",
+      "stay": { "months": null, "label": "Permanent from day one" },
+      "needs": {
+        "budget": [
+          { "label": "Securities held through a licensed Panamanian broker for 5 years", "amount": 500000, "currency": "USD", "kind": "investment" }
+        ]
+      },
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Panama sets $500k minimum for resale property (updated 18 Nov 2026)", "url": "https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "pa-qualified-investor-state-bank",
+      "level": 4,
+      "type": "deposit",
+      "name": "Qualified Investor: state bank deposit",
+      "stay": { "months": null, "label": "Permanent from day one" },
+      "needs": {
+        "budget": [
+          { "label": "5-year fixed-term deposit at Banco Nacional de Panamá or Caja de Ahorros", "amount": 500000, "currency": "USD", "kind": "deposit" }
+        ]
+      },
+      "note": "The deposit stays yours. $750k at a private bank.",
+      "counts": true,
+      "sources": [
+        { "title": "IMI Daily: Panama sets $500k minimum for resale property (updated 18 Nov 2026)", "url": "https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "pa-reforestation-express",
+      "level": 4,
+      "type": "investment",
+      "name": "Reforestation investment, express",
+      "stay": { "months": null, "label": "Permanent from day one" },
+      "needs": {
+        "budget": [
+          { "label": "Government-certified reforestation project", "amount": 350000, "currency": "USD", "kind": "investment" },
+          { "label": "Maintenance and management", "amount": 10000, "currency": "USD", "kind": "investment" }
+        ]
+      },
+      "counts": true,
+      "sources": [
+        { "title": "Kraemer & Kraemer: Panama Reforestation Visa (updated 16 Nov 2026)", "url": "https://kraemerlaw.com/immigration/panama-reforestation-visa/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium"
+    },
+    {
+      "id": "pa-pensionado",
+      "level": 4,
+      "type": "retirement",
+      "name": "Pensionado (retiree)",
+      "stay": { "months": null, "label": "Permanent" },
+      "needs": {
+        "income": { "amount": 1000, "currency": "USD", "per": "month", "basis": "Lifetime pension" },
+        "circumstances": ["pension"]
+      },
+      "counts": true,
+      "sources": [],
+      "checked": null,
+      "confidence": "unverified",
+      "review": "Not checked yet. Placeholder showing how a route that needs a personal circumstance (here, a pension) is modelled."
+    },
+    {
+      "id": "pa-naturalisation",
+      "level": 5,
+      "type": "naturalisation",
+      "name": "Naturalisation",
+      "stay": { "months": null, "label": "For life" },
+      "needs": {
+        "time": { "years": 5, "after": { "level": 4 } }
+      },
+      "hurdles": [
+        "Spanish, plus a test on Panamanian history, geography and civics",
+        "Formal renunciation of your other nationality",
+        "Discretionary: the President signs the naturalisation letter"
+      ],
+      "note": "Spanish exam; the President decides",
+      "counts": true,
+      "sources": [
+        { "title": "Constitution of Panama, Article 10", "url": "https://www.constituteproject.org/constitution/Panama_2004", "kind": "law" },
+        { "title": "IMI Daily: Executive Decree 17, Art. 14 (citizenship after 5 consecutive years)", "url": "https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "Confirm that the 5 years count from permanent residence, and check the reciprocity rule for Spanish and Latin American nationals by birth."
+    },
+    {
+      "id": "pa-naturalisation-spouse",
+      "level": 5,
+      "type": "family",
+      "name": "Naturalisation, married to a Panamanian",
+      "stay": { "months": null, "label": "For life" },
+      "needs": {
+        "time": { "years": 3, "after": { "level": 4 } },
+        "circumstances": ["spouse-of-citizen"]
+      },
+      "counts": true,
+      "sources": [
+        { "title": "Constitution of Panama, Article 10", "url": "https://www.constituteproject.org/constitution/Panama_2004", "kind": "law" }
+      ],
+      "checked": null,
+      "confidence": "unverified",
+      "review": "Not checked yet. Placeholder showing a marriage shortcut."
+    }
+  ]
+}

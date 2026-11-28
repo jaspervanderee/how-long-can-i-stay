@@ -1,0 +1,84 @@
+{
+  "code": "ST",
+  "name": "São Tomé and Príncipe",
+  "region": "West Africa, Portuguese-speaking",
+  "coverage": "draft",
+  "reviewed": "2026-11-28",
+  "notes": "Citizenship by donation since 1 Aug 2025 (Decree-Law 07/2025). Residence permits are not researched yet.",
+  "levelNotes": {
+    "2": { "kind": "none", "note": "No nomad or long-stay visa found" },
+    "3": { "kind": "unknown", "note": "Residence permits" },
+    "4": { "kind": "unknown", "note": "Permanent residence" }
+  },
+  "routes": [
+    {
+      "id": "st-visit",
+      "level": 1,
+      "type": "visit",
+      "name": "Visa-free visit",
+      "visit": {
+        "daysLabel": "{days} days",
+        "visaNote": "Apply online through e-VisaST, about 7 working days. A valid US or Schengen visa or residence permit also gets you 15 days visa-free."
+      },
+      "counts": false,
+      "sources": [
+        { "title": "Passport Index dataset", "url": "https://github.com/imorte/passport-index-data", "kind": "dataset" },
+        { "title": "Wikipedia: Visa policy of São Tomé and Príncipe", "url": "https://en.wikipedia.org/wiki/Visa_policy_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "medium",
+      "review": "The 15-day list dates from 2017 notices. Confirm on the official e-VisaST site."
+    },
+    {
+      "id": "st-citizenship-donation",
+      "level": 5,
+      "type": "donation",
+      "name": "Citizenship by donation",
+      "eligible": { "noneOf": ["KP"] },
+      "stay": { "months": null, "label": "For life" },
+      "needs": {
+        "budget": [
+          { "label": "Donation to the National Transformation Fund (single applicant)", "amount": 90000, "currency": "USD", "kind": "donation" },
+          { "label": "Due-diligence and processing fee", "amount": 5000, "currency": "USD", "kind": "fee" },
+          { "label": "Passport, ID card and registration certificate", "amount": 750, "currency": "USD", "kind": "fee" }
+        ]
+      },
+      "hurdles": [
+        "Family of 2 to 4: $95,000 donation",
+        "Advertised at 6 weeks, but year one saw 350 approvals and only 29 passports issued"
+      ],
+      "note": "$90k donation + fees. Advertised at 6 weeks, but passports are backlogged.",
+      "counts": true,
+      "sources": [
+        { "title": "Citizenship Investment Unit: Donation to the National Transformation Fund", "url": "https://cip.gov.st/donation-to-the-national-transformation-fund", "kind": "official" },
+        { "title": "IMI Daily: São Tomé and Príncipe launches $90k citizenship by investment program", "url": "https://www.imidaily.com/africa/sao-tome-and-principe-launches-us90k-citizenship-by-investment-program/", "kind": "secondary" },
+        { "title": "IMI Daily: First São Tomé CBI report, 500+ applications, 29 passports delivered (2 Sep 2026)", "url": "https://www.imidaily.com/africa/first-sao-tome-cbi-report-out-500-applications-29-passports-delivered/", "kind": "secondary" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "high"
+    },
+    {
+      "id": "st-naturalisation",
+      "level": 5,
+      "type": "naturalisation",
+      "name": "Naturalisation",
+      "stay": { "months": null, "label": "For life" },
+      "needs": {
+        "time": { "years": 5, "after": { "level": 3 } }
+      },
+      "hurdles": [
+        "Portuguese or a national language",
+        "Enough means to support yourself",
+        "Renounce your other nationality"
+      ],
+      "counts": true,
+      "sources": [
+        { "title": "Wikipedia: São Toméan nationality law", "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9an_nationality_law", "kind": "secondary" },
+        { "title": "Lei n.º 07/2022, Lei da Nacionalidade (PDF)", "url": "https://citizenshiprightsafrica.org/wp-content/uploads/STP-Lei.07.2022.pdf", "kind": "law" }
+      ],
+      "checked": "2026-11-28",
+      "confidence": "low",
+      "review": "Sources conflict: 5 years under Lei 6/90, while one summary says 3 years under Lei 07/2022. Read the 2022 law text."
+    }
+  ]
+}

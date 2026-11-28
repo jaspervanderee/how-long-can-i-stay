@@ -1,0 +1,21 @@
+{
+  "name": "how-long-can-i-stay",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Every legal way to stay in a country, from a short visit to citizenship, ranked for your passport, budget and income.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch:visits": "node scripts/fetch-visits.mjs",
+    "fetch:fx": "node scripts/fetch-fx.mjs",
+    "fetch": "npm run fetch:fx && npm run fetch:visits",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "refresh": "npm run fetch && npm run build && npm run check"
+  }
+}
